@@ -1,0 +1,54 @@
+local plr = game.Players.LocalPlayer
+local char = plr.Character or plr.CharacterAdded:Wait()
+local hrp = char:WaitForChild("HumanoidRootPart")
+local boss = workspace:WaitForChild("Folder_Monster"):WaitForChild("Lv1550")
+local bossHrp = boss:WaitForChild("HumanoidRootPart")
+local tool = char:FindFirstChild("武器9") or char:FindFirstChild("\229\183\165\229\133\1839")
+
+local args1 = {
+    "effect", "Set",
+    {
+        Mod = game.ReplicatedStorage.Folder_Effects.Weapon.G9,
+        AttackCharacterTp = {boss},
+        Character = char,
+        UseAnima = 1,
+        CharacterConfig = {
+            EquipageUse = {
+                GiveSkill = {
+                    ["1"]={NeedLevel=1,Level=1000,id="G9_1"},
+                    ["2"]={NeedLevel=60,Level=1000,id="G9_2"},
+                    ["3"]={NeedLevel=150,Level=1000,id="G9_3"},
+                    ["4"]={NeedLevel=300,Level=1000,id="G9_4"},
+                    ["5"]={NeedLevel=10,Level=1000,id="G9_5"}
+                },
+                Type="Ghost", Index=15, Exp=574491, id="G9", class="Equipage",
+                MathNum=195, name="Ice", GiveWeapon="G9", Tool=tool, Level=1000,
+                icon="rbxassetid://71677170996892", rank="SS"
+            },
+            Fight = {
+                WalkSpeed=39.6, MaxHealth=25600, MaxEnergy=25600, MeleeDamage=1275,
+                GhostDamage=1275, AttackSpeed=50, JumpHeight=8.64, MoreJumpNumber=10,
+                FindEnemyDistance=140, AttackDis=7, AttackRota=150, Level=2550
+            },
+            Config = {
+                WalkSpeed=36, MaxHealth=100, MaxEnergy=100, Level=2550, JumpHeight=7.2
+            },
+            _TypeLevels = {Ghost=1000}
+        }
+    }
+}
+
+game.ReplicatedStorage.SynService.Event.eve_SkillSyn:FireServer(unpack(args1))
+if tool then game.ReplicatedStorage.southRPG.ToolService.Event.eve_ChangeEquiped:FireServer(tool) end
+game.ReplicatedStorage.SynService.Event.eve_SkillSyn:FireServer("syn", "ViewSwordEffect", {Character=char, UseAnima=1, Mod=game.ReplicatedStorage.Folder_Effects.Weapon.G9})
+
+local vim = game:GetService("VirtualInputManager")
+while wait() do
+    if (hrp.Position - bossHrp.Position).Magnitude > 15 then
+        hrp.CFrame = bossHrp.CFrame * CFrame.new(0, 0, 5)
+    end
+    for i = 1, 50 do
+        vim:SendMouseButtonEvent(0, 0, 0, true, game, 1)
+        vim:SendMouseButtonEvent(0, 0, 0, false, game, 1)
+    end
+end
